@@ -1,7 +1,7 @@
 {
   "name": "egnyte",
   "displayName": "Egnyte",
-  "version": "5.0.3",
+  "version": "5.0.4",
   "description": "Search, read, and manage Egnyte content and use Egnyte AI through the Egnyte MCP server.",
   "author": {
     "name": "Egnyte",
