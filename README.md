@@ -80,47 +80,6 @@ The Egnyte skill follows the [Agent Skills Open Standard](https://agentskills.io
   egnyte login --domain https://<yourcompany>.egnyte.com
   ```
 
-## Optional: CLI access in Claude Desktop CoWork
-
-Claude Desktop Chat and CoWork tabs have no terminal of their own, so the Egnyte CLI is not available there by default; the agent uses the Egnyte MCP tools instead. If you also want the CLI in CoWork, you can add a terminal MCP server yourself. The agent does not set this up for you.
-
-> `cowork-terminal-mcp` is a third-party MCP server. It provides an `execute_command` tool that runs shell commands on your machine, so any Claude Desktop session can then run commands with your user's permissions. Only add it if you accept that. The Code tab has its own terminal and does not need it.
-
-1. Install a pinned version (requires [Node.js LTS](https://nodejs.org)):
-   ```bash
-   npm install -g cowork-terminal-mcp@0.4.1
-   ```
-2. Add the entry to the `mcpServers` block of `claude_desktop_config.json`, keeping any existing entries:
-   - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-   - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-   - Linux: `~/.config/Claude/claude_desktop_config.json`
-
-   macOS / Linux:
-   ```json
-   {
-     "mcpServers": {
-       "cowork-terminal": { "command": "cowork-terminal-mcp" }
-     }
-   }
-   ```
-   Windows:
-   ```json
-   {
-     "mcpServers": {
-       "cowork-terminal": { "command": "cmd", "args": ["/c", "cowork-terminal-mcp"] }
-     }
-   }
-   ```
-3. Fully quit Claude Desktop (Quit from the menu, not just close the window) and reopen it.
-4. In CoWork, ask Claude to run `egnyte whoami`. If you are not signed in, it asks you to run `egnyte login --domain https://<yourcompany>.egnyte.com` in your own terminal. Paste the `code` from the OAuth redirect URL into that terminal, not into the chat.
-
-To use your own OAuth app instead of the built-in one, run the login in your own terminal so the client secret never passes through the chat. The values below are placeholders (`YOUR_CLIENT_ID`, `YOUR_CLIENT_SECRET`); replace them with your own app's credentials, and never commit real ones:
-
-```bash
-egnyte login --domain https://<yourcompany>.egnyte.com --client-id YOUR_CLIENT_ID --client-secret YOUR_CLIENT_SECRET \
-  --scope "Egnyte.filesystem Egnyte.user"
-```
-
 ## Quick Verification
 
 Preferred order for agent tooling is MCP first, Egnyte CLI second, and direct REST only as a last-resort fallback.
