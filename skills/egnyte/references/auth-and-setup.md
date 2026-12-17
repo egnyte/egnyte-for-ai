@@ -110,33 +110,10 @@ egnyte profiles remove <name>
 
 ---
 
-## Claude Desktop CoWork
-
-Claude Desktop Chat and CoWork tabs have no terminal of their own. If the user has set up a terminal MCP server such as `cowork-terminal-mcp` (optional, described in the [egnyte-for-ai README](https://github.com/egnyte/egnyte-for-ai#optional-cli-access-in-claude-desktop-cowork)), an `execute_command` tool is available and the CLI runs through it. Do not install a terminal MCP server or edit Claude Desktop configuration for the user. If `execute_command` is missing, use the MCP tools. The Code tab has its own terminal and needs no setup.
-
-### Verify
-
-Confirm `execute_command` appears in your toolset, then run:
-```
-execute_command: egnyte whoami
-```
-
-### Authentication in CoWork
-
-Ask the user to run the login in their own terminal (not through `execute_command`):
-```bash
-egnyte login --domain https://yourcompany.egnyte.com
-```
-
-After approving in the browser, the user pastes the `code` from the redirect URL into that terminal prompt. The CLI exchanges it and stores the login in its own profile. The code never goes into the chat. Once the user confirms, verify with `execute_command: egnyte whoami`.
-
-A custom OAuth app (client ID and secret) is also set up by the user in their own terminal, so the client secret never passes through the chat.
-
 ### Troubleshooting
 
 | Symptom | Fix |
 |---------|-----|
-| `execute_command` tool missing | No terminal MCP server is set up. Use the MCP tools; the optional setup is in the [egnyte-for-ai README](https://github.com/egnyte/egnyte-for-ai#optional-cli-access-in-claude-desktop-cowork) |
 | `command not found: egnyte` | Offer to install `@egnyte/agentic-cli@2.2.0` and run it after the user confirms; if still missing, run `npm prefix -g` and check its `bin` folder and advise the user to add it to PATH |
 | `egnyte login` doesn't complete | Browser may not have opened. Ask the user to open the OAuth URL printed in their terminal, approve, and paste the `code` into that terminal, not into the chat |
 | Auth error / 401 | Ask the user to re-run `egnyte login` in their own terminal |
