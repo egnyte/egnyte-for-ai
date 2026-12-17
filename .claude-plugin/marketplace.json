@@ -3,12 +3,12 @@
   "owner": {
     "name": "Egnyte"
   },
-  "description": "Egnyte plugins for AI coding agents: search, manage, and extract intelligence from Egnyte enterprise content.",
+  "description": "Search, read, and manage Egnyte content and use Egnyte AI through the Egnyte MCP server.",
   "plugins": [
     {
       "name": "egnyte",
       "source": "./",
-      "description": "Search, read, and manage Egnyte content, use Egnyte AI document intelligence, and run bulk operations through the Egnyte MCP server and Egnyte CLI.",
+      "description": "Search, read, and manage Egnyte content and use Egnyte AI through the Egnyte MCP server.",
       "category": "productivity",
       "tags": [
         "egnyte",

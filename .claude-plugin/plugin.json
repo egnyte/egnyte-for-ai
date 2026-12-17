@@ -1,8 +1,8 @@
 {
   "name": "egnyte",
   "displayName": "Egnyte",
-  "version": "5.0.3",
-  "description": "Search, read, and manage Egnyte content, use Egnyte AI document intelligence, and run bulk operations through the Egnyte MCP server and Egnyte CLI.",
+  "version": "5.0.4",
+  "description": "Search, read, and manage Egnyte content and use Egnyte AI through the Egnyte MCP server.",
   "author": {
     "name": "Egnyte",
     "url": "https://github.com/egnyte"
@@ -20,6 +20,7 @@
     "collaboration",
     "search"
   ],
+  "mcpServers": "./.mcp.json",
   "icon": "./assets/egnyteLogo.png",
   "documentationUrl": "https://developers.egnyte.com",
   "supportUrl": "https://helpdesk.egnyte.com",
